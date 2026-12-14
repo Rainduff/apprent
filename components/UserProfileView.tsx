@@ -1,32 +1,34 @@
 import React, { useState } from 'react';
-import { User, UserRole, NftAvatar, UserUsageStats, Transaction, Enrollment } from '../types';
+import { User, UserRole, NftAvatar, Transaction, Enrollment } from '../types';
 import { 
-  Sparkles, 
   ShieldCheck, 
   Award, 
-  Zap, 
   Flame, 
   TrendingUp, 
   Clock, 
   DollarSign, 
-  CheckCircle, 
+  CheckCircle2, 
   Wand2, 
   MessageSquare, 
   MapPin, 
   Briefcase, 
   Save, 
   RotateCw,
-  ExternalLink,
-  ChevronRight,
   Hexagon
 } from 'lucide-react';
+import { Button } from './Button';
+import { SafeImage } from './SafeImage';
 
 import lagosCyberOga from '../src/assets/images/lagos_cyber_oga_1792184235959.jpg';
 import cyberApprentice from '../src/assets/images/cyber_apprentice_1792184249815.jpg';
 import cyberMechanic from '../src/assets/images/cyber_mechanic_1792184264106.jpg';
 import cyberGeleQueen from '../src/assets/images/cyber_gele_queen_1792184278311.jpg';
+import workshopSolarLab from '../src/assets/images/workshop_solar_lab_1795654361358.jpg';
+import workshopTailoringStudio from '../src/assets/images/workshop_tailoring_studio_1795654361384.jpg';
+import workshopAutoDiagnostics from '../src/assets/images/workshop_auto_diagnostics_1795654361630.jpg';
+import workshopCraftFabrication from '../src/assets/images/workshop_craft_fabrication_1795654361835.jpg';
 
-// Curated NFT Avatars with Nigerian cyber-artisan lore & traits
+// Curated Guild Personas in the Wardrobe
 export const NFT_AVATARS: NftAvatar[] = [
   {
     id: 'nft-042',
@@ -36,8 +38,8 @@ export const NFT_AVATARS: NftAvatar[] = [
     imageUrl: lagosCyberOga,
     trade: 'Fashion & Bespoke Couture',
     mintNumber: '#042 / 500',
-    lore: 'Woven with luminescent optic fibers and ancient indigo dye. Honored by the Lagos Artisan Guild for bridging ancestral Yoruba weaves with cybernetic precision.',
-    perks: ['+10% Escrow Speed', 'Guild Master Seal', 'Adire Cyber Weave Aura']
+    lore: 'Woven with luminescent optic fibers and traditional indigo dye. Honored by the Lagos Artisan Guild for pairing heritage weaves with digital precision.',
+    perks: ['Escrow Priority', 'Guild Master Seal', 'Adire Weave Emblem']
   },
   {
     id: 'nft-027',
@@ -47,8 +49,8 @@ export const NFT_AVATARS: NftAvatar[] = [
     imageUrl: cyberApprentice,
     trade: 'Clean Energy & Inverter Systems',
     mintNumber: '#027 / 500',
-    lore: 'Pioneering off-grid solar micro-grids across Eastern Nigeria. Equipped with holographic diagnostics goggles and high-energy conductivity braids.',
-    perks: ['+15% Growth XP', 'Solar Blueprint Access', 'Fast-Track Milestone Approval']
+    lore: 'Designing off-grid solar micro-grids across Eastern Nigeria with diagnostic optics and precision wiring discipline.',
+    perks: ['+15% Growth XP', 'Solar Blueprint Access', 'Fast-Track Milestone Review']
   },
   {
     id: 'nft-089',
@@ -58,63 +60,63 @@ export const NFT_AVATARS: NftAvatar[] = [
     imageUrl: cyberMechanic,
     trade: 'Automotive & Engine Diagnostics',
     mintNumber: '#089 / 500',
-    lore: 'Legend of Ladipo International Market. His bionic optical scanner detects combustion micro-fractures in Japanese and German engines with 99.9% accuracy.',
-    perks: ['Heavy Equipment Pass', 'Hydraulic Synergy', '100% Diagnostic Accuracy']
+    lore: 'Veteran of Ladipo International Market known for pinpointing combustion tolerances in Japanese and German engines.',
+    perks: ['Heavy Equipment Pass', 'Diagnostic Accuracy', 'Workshop Mentor Seal']
   },
   {
     id: 'nft-015',
-    name: 'Holo-Gele Cyber Empress',
-    archetype: 'Culture & Beauty Queen',
+    name: 'Holo-Gele Empress',
+    archetype: 'Culture & Beauty Master',
     rarity: 'Epic',
     imageUrl: cyberGeleQueen,
-    trade: 'Traditional Makeup & Gele Architecture',
+    trade: 'Bridal Makeup & Gele Architecture',
     mintNumber: '#015 / 500',
-    lore: 'Sculpting high-fashion ceremonial headwraps with self-folding nanotech fabric that shifts color according to celebration vibes.',
-    perks: ['Cultural Authenticity +20%', 'VIP Wedding Contracts', 'Aura of Elegance']
+    lore: 'Sculpting ceremonial headwraps with architectural pleat geometry built to hold through 12-hour celebrations.',
+    perks: ['Cultural Authenticity', 'Bridal Contract Badge', 'Guild Honors']
   },
   {
     id: 'nft-063',
-    name: 'Ife Bronze Foundry Artificer',
+    name: 'Ife Foundry Artificer',
     archetype: 'Master Metalsmith',
     rarity: 'Rare',
-    imageUrl: 'https://api.dicebear.com/7.x/adventurer/svg?seed=AdekunleBlacksmith&backgroundColor=b6e3f4,c0aede,d1d4f9',
-    trade: 'Metal Fabrication & Welding',
+    imageUrl: workshopCraftFabrication,
+    trade: 'Metal Fabrication & Plumbing',
     mintNumber: '#063 / 500',
-    lore: 'Forging industrial structural reinforcements and artistic bronze relics using induction-plasma torches and ancient smelting ratios.',
-    perks: ['Arc Welding Resistance', 'Forging Multiplier', 'Guild Safety Certified']
+    lore: 'Forging industrial structural joints and clean water piping systems with calibrated pressure precision.',
+    perks: ['Pipe & Weld Seal', 'Safety Certified', 'Workshop Dispatch']
   },
   {
     id: 'nft-112',
-    name: 'Lekki Automaton Welder',
-    archetype: 'High-Tech Industrialist',
+    name: 'Lekki Diagnostic Specialist',
+    archetype: 'Industrial Technician',
     rarity: 'Epic',
-    imageUrl: 'https://api.dicebear.com/7.x/bottts/svg?seed=RoboWelderLekki&backgroundColor=ffd5dc,ffdfbf',
-    trade: 'Industrial Fabrication & Robotics',
+    imageUrl: workshopAutoDiagnostics,
+    trade: 'Industrial Diagnostics & Fleet Care',
     mintNumber: '#112 / 500',
-    lore: 'Calibrated for maritime refineries and Lekki industrial pipeline contracts with zero heat fatigue and micro-tolerance seams.',
-    perks: ['Deep Water Seal', 'Automated TIG Welding', 'Industrial Contract Priority']
+    lore: 'Equipped for high-throughput fleet bays across Lagos industrial corridors with zero-fault inspection standards.',
+    perks: ['Fleet Inspection Seal', 'OBD-II Mastery', 'Contract Priority']
   },
   {
     id: 'nft-078',
-    name: 'Benin Digital Woodcarver',
-    archetype: 'Furniture & Interior Guild',
+    name: 'Balogun Master Cutter',
+    archetype: 'Bespoke Tailoring Guild',
     rarity: 'Rare',
-    imageUrl: 'https://api.dicebear.com/7.x/micah/svg?seed=NkechiCarpenter&backgroundColor=d1d4f9,ffd5dc',
-    trade: 'Carpentry & Architectural Joinery',
+    imageUrl: workshopTailoringStudio,
+    trade: 'Pattern Drafting & Garment Craft',
     mintNumber: '#078 / 500',
-    lore: 'Master woodworker turning seasoned African Mahogany and Iroko into smart furniture embedded with wireless charging and acoustic resonance.',
-    perks: ['Precision Joinery', 'Termite Shield Coating', 'Sustainable Timber Seal']
+    lore: 'Turning hand-dyed indigo Aso-Oke into crisp, structured garments with zero fabric waste.',
+    perks: ['Precision Pattern Seal', 'Bespoke Finishing', 'Apprentice Mentor']
   },
   {
     id: 'nft-094',
-    name: 'Solar Grid Alchemist',
+    name: 'Solar Grid Architect',
     archetype: 'Master Electrician',
     rarity: 'Legendary',
-    imageUrl: 'https://api.dicebear.com/7.x/adventurer/svg?seed=ChukwumaSolar&backgroundColor=ffdfbf,ffd5dc',
+    imageUrl: workshopSolarLab,
     trade: 'Renewable Power & Grid Storage',
     mintNumber: '#094 / 500',
-    lore: 'Architect of decentralized lithium-ion battery banks that keep small businesses glowing 24/7 across Alaba and Ikeja.',
-    perks: ['Zero Inverter Downtime', 'Lithium Balancer Aura', '+12% AquaFlow Yield']
+    lore: 'Architect of resilient lithium-ion battery banks keeping small workshops powered reliably across Alaba and Ikeja.',
+    perks: ['Zero Downtime Spec', 'Lithium Balancer Seal', 'Clean Energy Leader']
   }
 ];
 
@@ -132,20 +134,17 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   transactions,
   enrollments,
   trustPoolBalance,
-  onUpdateProfile,
-  onBackToDashboard
+  onUpdateProfile
 }) => {
-  // Selected NFT avatar state
-  const currentNft = NFT_AVATARS.find(a => a.id === user.nftAvatarId) || 
-                     NFT_AVATARS.find(a => a.imageUrl === user.avatar) || 
-                     NFT_AVATARS[0];
-  
-  const [selectedNft, setSelectedNft] = useState<NftAvatar>(currentNft);
+  const currentPersona = NFT_AVATARS.find(a => a.id === user.nftAvatarId) ||
+                         NFT_AVATARS.find(a => a.imageUrl === user.avatar) ||
+                         NFT_AVATARS[0];
+
+  const [selectedPersona, setSelectedPersona] = useState<NftAvatar>(currentPersona);
   const [activeTab, setActiveTab] = useState<'tracker' | 'avatars' | 'settings'>('tracker');
   const [isEquipping, setIsEquipping] = useState(false);
   const [filterRarity, setFilterRarity] = useState<string>('All');
 
-  // Profile Edit State
   const [name, setName] = useState(user.name);
   const [businessName, setBusinessName] = useState(user.businessName || '');
   const [bio, setBio] = useState(user.bio || '');
@@ -154,7 +153,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   const [hourlyRate, setHourlyRate] = useState<number>(user.hourlyRate || 5000);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // Compute live Usage Metrics from transactions & enrollments
   const completedMilestonesCount = enrollments.reduce((acc, curr) => {
     return acc + curr.progress.filter(p => p.status === 'completed').length;
   }, 0);
@@ -167,7 +165,6 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     .filter(t => t.type === 'trust_pool_fee')
     .reduce((acc, t) => acc + t.amount, 0) || 1500;
 
-  // Defaults or calculated stats
   const activeStreak = user.usageStats?.activeDaysStreak || 12;
   const learningHours = user.usageStats?.learningHours || (completedMilestonesCount * 18 + 42);
   const aiToolsUsed = user.usageStats?.aiToolsRuns || 18;
@@ -176,23 +173,22 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
   const nextLevelXp = user.usageStats?.nextLevelXp || 2500;
   const guildLevel = user.usageStats?.guildLevel || (user.role === UserRole.OGA ? 8 : 4);
   const guildRank = user.usageStats?.guildRank || (user.role === UserRole.OGA ? 'Master Baobab' : 'Senior Sprout Scholar');
-
   const progressPercent = Math.min(100, Math.round((currentXp / nextLevelXp) * 100));
 
-  const handleEquipAvatar = (nft: NftAvatar) => {
+  const handleEquipAvatar = (persona: NftAvatar) => {
     setIsEquipping(true);
-    setSelectedNft(nft);
+    setSelectedPersona(persona);
     const updated: User = {
       ...user,
-      avatar: nft.imageUrl,
-      nftAvatarId: nft.id
+      avatar: persona.imageUrl,
+      nftAvatarId: persona.id
     };
     setTimeout(() => {
       onUpdateProfile(updated);
       setIsEquipping(false);
       setSaveSuccess(true);
       setTimeout(() => setSaveSuccess(false), 3000);
-    }, 400);
+    }, 300);
   };
 
   const handleSaveProfile = (e: React.FormEvent) => {
@@ -211,229 +207,197 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
     setTimeout(() => setSaveSuccess(false), 3000);
   };
 
-  const filteredAvatars = NFT_AVATARS.filter(a => {
-    if (filterRarity === 'All') return true;
-    return a.rarity === filterRarity;
-  });
-
-  const getRarityBadgeColor = (rarity: string) => {
-    switch (rarity) {
-      case 'Genesis': return 'bg-amber-500/20 text-amber-300 border-amber-500/40';
-      case 'Legendary': return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
-      case 'Epic': return 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-      case 'Rare': return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-      default: return 'bg-gray-500/20 text-gray-300 border-gray-500/40';
-    }
-  };
+  const filteredAvatars = NFT_AVATARS.filter(a => filterRarity === 'All' || a.rarity === filterRarity);
 
   return (
-    <div className="space-y-8 animate-fade-in pb-12">
-      {/* Top Header Card */}
-      <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-slate-900 via-sky-950 to-indigo-950 p-6 md:p-8 text-white shadow-xl border border-sky-800/40">
-        <div className="absolute right-0 top-0 -mt-12 -mr-12 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
-        <div className="absolute left-1/3 bottom-0 -mb-12 h-64 w-64 rounded-full bg-sky-500/10 blur-3xl pointer-events-none"></div>
-
-        <div className="relative z-10 flex flex-col md:flex-row items-center md:items-start gap-6">
-          {/* Avatar with NFT Frame */}
-          <div className="relative group">
-            <div className="relative h-28 w-28 md:h-36 md:w-36 rounded-2xl p-1 bg-gradient-to-br from-amber-400 via-sky-400 to-purple-500 shadow-2xl">
-              <img 
-                src={selectedNft.imageUrl} 
-                alt={selectedNft.name} 
-                className="h-full w-full object-cover rounded-xl bg-slate-950 transition-transform duration-500 group-hover:scale-105"
+    <div className="space-y-6 animate-fade-in">
+      {/* Top Guild Profile Header */}
+      <div className="rounded-2xl bg-slate-900 p-5 sm:p-7 text-white border border-slate-800">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start gap-6">
+          {/* Avatar Frame */}
+          <div className="flex flex-col items-center shrink-0">
+            <div className="relative h-24 w-24 sm:h-32 sm:w-32 rounded-2xl overflow-hidden border-2 border-slate-700 bg-slate-800">
+              <SafeImage 
+                src={selectedPersona.imageUrl} 
+                alt={selectedPersona.name}
+                fallbackText={user.name}
+                className="h-full w-full object-cover"
               />
-              <div className="absolute -bottom-2 -right-2 bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-xs font-black px-2 py-0.5 rounded-md flex items-center shadow-lg border border-amber-300">
-                <Hexagon size={12} className="mr-1 fill-current" />
-                NFT {selectedNft.mintNumber.split(' ')[0]}
-              </div>
+              <span className="absolute bottom-1.5 right-1.5 bg-slate-950/90 text-amber-300 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded flex items-center gap-1 border border-slate-700">
+                <Hexagon size={10} />
+                {selectedPersona.mintNumber.split(' ')[0]}
+              </span>
             </div>
             <button 
+              type="button"
               onClick={() => setActiveTab('avatars')}
-              className="mt-3 w-full text-center text-xs text-sky-300 hover:text-white flex items-center justify-center gap-1 bg-white/10 hover:bg-white/20 px-2 py-1.5 rounded-lg border border-sky-400/30 transition-all"
+              className="mt-2.5 min-h-[36px] px-3 py-1.5 rounded-lg text-xs font-semibold text-sky-300 hover:text-white bg-slate-800 hover:bg-slate-700 border border-slate-700 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
             >
-              <RotateCw size={12} /> Change Avatar
+              <RotateCw size={12} /> Open Wardrobe
             </button>
           </div>
 
-          {/* User Info & Ranks */}
-          <div className="flex-1 text-center md:text-left">
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2">
-              <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border uppercase tracking-wider ${getRarityBadgeColor(selectedNft.rarity)}`}>
-                {selectedNft.rarity} Collectible
-              </span>
-              <span className="text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-0.5 rounded-full font-semibold flex items-center">
-                <ShieldCheck size={12} className="mr-1" /> Verified Guildsman
-              </span>
-              <span className="text-xs bg-sky-500/20 text-sky-200 border border-sky-500/40 px-2.5 py-0.5 rounded-full">
-                {user.role === UserRole.OGA ? 'Oga Master Craftsman' : 'Apprentice Scholar'}
-              </span>
-            </div>
-
-            <h1 className="text-2xl md:text-3xl font-black text-white tracking-tight flex items-center justify-center md:justify-start gap-2">
+          {/* Identity & Unboxed Metadata */}
+          <div className="flex-1 text-center lg:text-left min-w-0">
+            <p className="text-xs font-medium text-slate-400">
+              {selectedPersona.rarity} Edition · {user.role === UserRole.OGA ? 'Oga Master Craftsman' : 'Apprentice Scholar'} · Verified Guild Member
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1">
               {user.name}
-              <span className="text-sm font-normal text-sky-300">({selectedNft.name})</span>
             </h1>
-
-            <p className="text-sm text-sky-200/80 mt-1 max-w-xl">
-              {user.bio || `Passionate ${user.role === UserRole.OGA ? 'master teaching' : 'apprentice mastering'} ancestral craft with modern tools.`}
+            <p className="text-xs sm:text-sm text-sky-300 font-medium mt-0.5">
+              Persona: {selectedPersona.name}
+            </p>
+            <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed mx-auto lg:mx-0">
+              {user.bio || `Building mastery in ${selectedPersona.trade} with milestone escrow protection.`}
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-4 text-xs text-slate-300">
-              <span className="flex items-center"><MapPin size={14} className="mr-1 text-sky-400"/> {user.location || 'Lagos, Nigeria'}</span>
-              <span className="flex items-center"><Briefcase size={14} className="mr-1 text-emerald-400"/> {user.businessName || 'Trade Collective'}</span>
-              <span className="flex items-center text-amber-300 font-semibold"><Flame size={14} className="mr-1 fill-current"/> {activeStreak} Days Streak</span>
+            <div className="mt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-slate-300">
+              <span className="inline-flex items-center gap-1.5"><MapPin size={14} className="text-slate-400" /> {user.location || 'Lagos, Nigeria'}</span>
+              <span className="inline-flex items-center gap-1.5"><Briefcase size={14} className="text-slate-400" /> {user.businessName || 'Independent Workshop'}</span>
+              <span className="inline-flex items-center gap-1.5 text-amber-300 font-semibold font-mono tabular-nums"><Flame size={14} /> {activeStreak}-day streak</span>
             </div>
           </div>
 
-          {/* Trade Level & XP Box */}
-          <div className="bg-slate-900/80 backdrop-blur border border-sky-500/30 rounded-xl p-4 w-full md:w-64 text-center md:text-left shadow-lg">
-            <div className="flex justify-between items-center text-xs text-sky-300 font-semibold mb-1">
-              <span>Guild Tier: {guildRank}</span>
-              <span className="text-amber-400 font-bold">Lvl {guildLevel}</span>
+          {/* Level & XP Box */}
+          <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 w-full lg:w-64 shrink-0">
+            <div className="flex justify-between items-center text-xs font-semibold mb-1.5">
+              <span className="text-slate-300 truncate">{guildRank}</span>
+              <span className="text-sky-400 font-mono tabular-nums">Level {guildLevel}</span>
             </div>
-            <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden my-2 border border-slate-700">
+            <div className="w-full bg-slate-800 rounded-full h-2 overflow-hidden my-2">
               <div 
-                className="bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 h-2.5 rounded-full transition-all duration-1000 ease-out" 
+                className="bg-emerald-500 h-2 rounded-full transition-all duration-500" 
                 style={{ width: `${progressPercent}%` }}
-              ></div>
+              />
             </div>
-            <div className="flex justify-between items-center text-[11px] text-slate-400">
-              <span>{currentXp} XP</span>
-              <span>{nextLevelXp} XP to Level {guildLevel + 1}</span>
+            <div className="flex justify-between items-center text-[11px] text-slate-400 font-mono tabular-nums">
+              <span>{currentXp.toLocaleString()} XP</span>
+              <span>{nextLevelXp.toLocaleString()} XP goal</span>
             </div>
           </div>
         </div>
 
-        {/* Tab Navigation */}
-        <div className="mt-8 border-t border-sky-800/60 pt-4 flex gap-4 overflow-x-auto text-sm font-medium">
+        {/* Navigation Tabs */}
+        <div className="mt-6 border-t border-slate-800 pt-3 flex items-center gap-2 overflow-x-auto scrollbar-none text-xs sm:text-sm">
           <button
+            type="button"
             onClick={() => setActiveTab('tracker')}
-            className={`pb-2 px-3 flex items-center gap-2 border-b-2 transition-all ${activeTab === 'tracker' ? 'border-emerald-400 text-emerald-300 font-bold' : 'border-transparent text-slate-400 hover:text-white'}`}
+            className={`min-h-[40px] px-3.5 py-2 rounded-lg font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === 'tracker' ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
           >
-            <TrendingUp size={16} /> Usage & Reputation Tracker
+            <TrendingUp size={15} /> Usage &amp; Activity
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('avatars')}
-            className={`pb-2 px-3 flex items-center gap-2 border-b-2 transition-all ${activeTab === 'avatars' ? 'border-amber-400 text-amber-300 font-bold' : 'border-transparent text-slate-400 hover:text-white'}`}
+            className={`min-h-[40px] px-3.5 py-2 rounded-lg font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === 'avatars' ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
           >
-            <Sparkles size={16} /> NFT Avatar Gallery ({NFT_AVATARS.length})
+            <Award size={15} /> Wardrobe ({NFT_AVATARS.length})
           </button>
           <button
+            type="button"
             onClick={() => setActiveTab('settings')}
-            className={`pb-2 px-3 flex items-center gap-2 border-b-2 transition-all ${activeTab === 'settings' ? 'border-sky-400 text-sky-300 font-bold' : 'border-transparent text-slate-400 hover:text-white'}`}
+            className={`min-h-[40px] px-3.5 py-2 rounded-lg font-semibold flex items-center gap-2 whitespace-nowrap shrink-0 transition-colors ${
+              activeTab === 'settings' ? 'bg-sky-600 text-white' : 'text-slate-300 hover:bg-slate-800 hover:text-white'
+            }`}
           >
-            <Award size={16} /> Profile Details & Trade Bio
+            <Briefcase size={15} /> Trade Bio &amp; Settings
           </button>
         </div>
       </div>
 
       {saveSuccess && (
-        <div className="p-4 bg-emerald-500/10 border border-emerald-500/40 rounded-xl text-emerald-800 flex items-center gap-2 text-sm animate-fade-in">
-          <CheckCircle className="text-emerald-500" size={18} />
-          <span>Profile & Avatar updated successfully across your account!</span>
+        <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-800 flex items-center gap-2 text-xs sm:text-sm animate-fade-in">
+          <CheckCircle2 className="text-emerald-600 shrink-0" size={18} />
+          <span>Your profile and equipped Wardrobe persona have been saved.</span>
         </div>
       )}
 
-      {/* TAB 1: USAGE TRACKER & REPUTATION */}
+      {/* TAB 1: USAGE TRACKER & ACTIVITY */}
       {activeTab === 'tracker' && (
         <div className="space-y-6">
-          {/* Main Metric Cards */}
+          {/* 4-Column KPI Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {/* Learning / Teaching Hours */}
-            <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden group hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <div className="bg-white p-5 rounded-2xl border border-slate-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-slate-500">
                   {user.role === UserRole.OGA ? 'Master Teaching Hours' : 'Apprentice Learning'}
                 </span>
-                <div className="h-9 w-9 rounded-xl bg-sky-100 flex items-center justify-center text-sky-600">
-                  <Clock size={18} />
-                </div>
+                <Clock size={16} className="text-sky-600" />
               </div>
-              <div className="text-2xl font-black text-slate-900">{learningHours}h</div>
-              <p className="text-xs text-slate-500 mt-1 flex items-center text-emerald-600 font-medium">
-                <TrendingUp size={12} className="mr-1"/> +14h active this week
-              </p>
+              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">{learningHours} hrs</div>
+              <p className="text-xs text-emerald-700 mt-1 font-medium">+14 hrs logged this week</p>
             </div>
 
-            {/* Completed Milestones */}
-            <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden group hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Milestones Verified</span>
-                <div className="h-9 w-9 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600">
-                  <CheckCircle size={18} />
-                </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-slate-500">Verified Milestones</span>
+                <CheckCircle2 size={16} className="text-emerald-600" />
               </div>
-              <div className="text-2xl font-black text-slate-900">{completedMilestonesCount || 3} Tasks</div>
-              <p className="text-xs text-slate-500 mt-1">
-                Verified with cryptographic photo evidence
-              </p>
+              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">{completedMilestonesCount || 3} tasks</div>
+              <p className="text-xs text-slate-500 mt-1">Signed off with workshop evidence</p>
             </div>
 
-            {/* Total Escrow Volume */}
-            <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden group hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">AquaFlow Escrow Settled</span>
-                <div className="h-9 w-9 rounded-xl bg-indigo-100 flex items-center justify-center text-indigo-600">
-                  <DollarSign size={18} />
-                </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-slate-500">Escrow Settled</span>
+                <DollarSign size={16} className="text-slate-700" />
               </div>
-              <div className="text-2xl font-black text-slate-900">₦{totalEscrowVolume.toLocaleString()}</div>
-              <p className="text-xs text-indigo-600 mt-1 font-medium">
-                Zero defaults • 100% On-time Release
-              </p>
+              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">₦{totalEscrowVolume.toLocaleString()}</div>
+              <p className="text-xs text-slate-500 mt-1">100% on-time milestone releases</p>
             </div>
 
-            {/* AI Utilities Runs */}
-            <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 relative overflow-hidden group hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">AI Artisan Operations</span>
-                <div className="h-9 w-9 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
-                  <Wand2 size={18} />
-                </div>
+            <div className="bg-white p-5 rounded-2xl border border-slate-200">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-medium text-slate-500">Artisan AI Runs</span>
+                <Wand2 size={16} className="text-sky-600" />
               </div>
-              <div className="text-2xl font-black text-slate-900">{aiToolsUsed} Runs</div>
-              <p className="text-xs text-slate-500 mt-1">
-                OCR receipts & studio photo edits
-              </p>
+              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900">{aiToolsUsed} runs</div>
+              <p className="text-xs text-slate-500 mt-1">Receipt OCR &amp; studio photo edits</p>
             </div>
           </div>
 
-          {/* 7-Day Guild Activity & Streak Matrix */}
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          {/* 7-Day Activity Matrix (Fits cleanly on 375px viewports) */}
+          <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Flame className="text-amber-500 fill-current" size={20} />
-                  Guild Activity Streak & Daily Tracker
-                </h3>
+                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
+                  <Flame className="text-amber-500" size={18} />
+                  Weekly Activity Streak
+                </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Consistent participation earns higher trade trust and discount rates on the Community Trust Pool.
+                  Daily workshop check-ins build guild reputation and unlock Trust Pool benefits.
                 </p>
               </div>
-              <div className="flex items-center gap-2 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-xl">
-                <span className="text-xs font-bold text-amber-800">{activeStreak}-Day Active Streak</span>
-                <span className="text-base">🔥</span>
-              </div>
+              <span className="text-xs font-semibold text-amber-800 font-mono tabular-nums">
+                {activeStreak} consecutive days
+              </span>
             </div>
 
-            <div className="grid grid-cols-7 gap-2 text-center">
+            <div className="grid grid-cols-7 gap-1.5 sm:gap-3 text-center">
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
                 const isCompleted = idx <= 5;
                 const isToday = idx === 5;
                 return (
                   <div key={day} className="flex flex-col items-center">
-                    <span className="text-xs font-medium text-slate-400 mb-2">{day}</span>
-                    <div className={`h-11 w-11 rounded-2xl flex items-center justify-center text-sm font-bold transition-transform hover:scale-110 ${
-                      isToday 
-                        ? 'bg-amber-500 text-white shadow-lg shadow-amber-500/30 ring-4 ring-amber-100' 
-                        : isCompleted 
-                        ? 'bg-emerald-500 text-white shadow-sm' 
-                        : 'bg-slate-100 text-slate-400'
-                    }`}>
-                      {isCompleted ? <CheckCircle size={18} /> : '•'}
+                    <span className="text-[11px] font-medium text-slate-500 mb-1.5">{day}</span>
+                    <div
+                      className={`w-full max-w-[44px] aspect-square rounded-xl flex items-center justify-center text-xs font-bold transition-colors ${
+                        isToday
+                          ? 'bg-sky-600 text-white ring-2 ring-sky-200'
+                          : isCompleted
+                          ? 'bg-emerald-600 text-white'
+                          : 'bg-slate-100 text-slate-400'
+                      }`}
+                    >
+                      {isCompleted ? <CheckCircle2 size={16} /> : '–'}
                     </div>
-                    <span className="text-[10px] text-slate-500 mt-1">
-                      {isCompleted ? 'Active' : 'Rest'}
+                    <span className="text-[10px] text-slate-500 mt-1 hidden sm:block">
+                      {isToday ? 'Today' : isCompleted ? 'Logged' : 'Rest'}
                     </span>
                   </div>
                 );
@@ -441,56 +405,54 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
             </div>
           </div>
 
-          {/* Detailed Usage Breakdown Grid */}
+          {/* Breakdown Grid (Hairline dividers, zero nested boxes) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Trust Pool Contribution Meter */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-              <h4 className="font-bold text-slate-900 text-base mb-1 flex items-center gap-2">
-                <ShieldCheck size={18} className="text-emerald-500" />
-                Community Trust Pool Contributions
-              </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                1% tithing from every milestone release feeds into the community storehouse for micro-loans & settlement grants.
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
+              <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
+                <ShieldCheck size={18} className="text-emerald-600" />
+                Community Trust Pool Impact
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+                1% of every released milestone helps fund starter tools and graduation grants for fellow apprentices.
               </p>
 
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600">Your Lifetime Tithe:</span>
-                  <span className="font-bold text-emerald-600">₦{trustFeesPaid.toLocaleString()}</span>
+              <div className="divide-y divide-slate-100 border-t border-slate-100">
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Your lifetime contribution</span>
+                  <span className="font-mono font-bold text-emerald-700 tabular-nums">₦{trustFeesPaid.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600">Total Community Pool:</span>
-                  <span className="font-bold text-slate-900">₦{trustPoolBalance.toLocaleString()}</span>
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Total guild reserve</span>
+                  <span className="font-mono font-bold text-slate-900 tabular-nums">₦{trustPoolBalance.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-t pt-2">
-                  <span className="text-slate-600">Honorary Status:</span>
-                  <span className="font-semibold text-purple-600">Guardian Benefactor</span>
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Standing</span>
+                  <span className="font-semibold text-slate-900">Active Benefactor</span>
                 </div>
               </div>
             </div>
 
-            {/* In-Course Engagement */}
-            <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
-              <h4 className="font-bold text-slate-900 text-base mb-1 flex items-center gap-2">
-                <MessageSquare size={18} className="text-sky-500" />
-                Apprenticeship Mentorship Activity
-              </h4>
-              <p className="text-xs text-slate-500 mb-4">
-                Record of feedback, classroom chats, and trade advisory communications.
+            <div className="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200">
+              <h3 className="font-bold text-slate-900 text-base flex items-center gap-2">
+                <MessageSquare size={18} className="text-sky-600" />
+                Mentorship &amp; Communication
+              </h3>
+              <p className="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+                Summary of classroom exchanges, milestone critiques, and dispute standing.
               </p>
 
-              <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 space-y-3">
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600">Classroom Messages:</span>
-                  <span className="font-bold text-sky-600">{chatInteractions} Exchanged</span>
+              <div className="divide-y divide-slate-100 border-t border-slate-100">
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Classroom messages</span>
+                  <span className="font-mono font-bold text-slate-900 tabular-nums">{chatInteractions}</span>
                 </div>
-                <div className="flex justify-between items-center text-sm">
-                  <span className="text-slate-600">Dispute Rate:</span>
-                  <span className="font-bold text-emerald-600">0.0% (Clean Record)</span>
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Dispute rate</span>
+                  <span className="font-mono font-bold text-emerald-700 tabular-nums">0.0% (Clean)</span>
                 </div>
-                <div className="flex justify-between items-center text-sm border-t pt-2">
-                  <span className="text-slate-600">Response Speed:</span>
-                  <span className="font-semibold text-slate-900">&lt; 30 Minutes</span>
+                <div className="py-3 flex justify-between items-center text-sm">
+                  <span className="text-slate-600">Typical reply time</span>
+                  <span className="font-semibold text-slate-900">Under 30 minutes</span>
                 </div>
               </div>
             </div>
@@ -498,124 +460,86 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
         </div>
       )}
 
-      {/* TAB 2: NFT AVATARS GALLERY & SELECTOR */}
+      {/* TAB 2: WARDROBE */}
       {activeTab === 'avatars' && (
-        <div className="space-y-6">
+        <div className="space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                <Sparkles className="text-amber-500" size={22} />
-                Trade Guild NFT Avatar Wardrobe
-              </h3>
-              <p className="text-xs text-slate-500 mt-1">
-                Choose an NFT-style cyber-artisan avatar to represent your master or apprentice persona across the platform.
+              <h2 className="text-xl font-bold text-slate-900">Wardrobe</h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                Choose the artisan persona displayed beside your name across classrooms and the directory.
               </p>
             </div>
 
-            {/* Filter by Rarity */}
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-semibold text-slate-500">Rarity:</span>
-              <div className="flex gap-1 bg-slate-100 p-1 rounded-xl">
-                {['All', 'Genesis', 'Legendary', 'Epic', 'Rare'].map(rarity => (
-                  <button
-                    key={rarity}
-                    onClick={() => setFilterRarity(rarity)}
-                    className={`text-xs px-2.5 py-1 rounded-lg font-medium transition-all ${
-                      filterRarity === rarity 
-                        ? 'bg-white text-slate-900 shadow-sm font-bold' 
-                        : 'text-slate-500 hover:text-slate-800'
-                    }`}
-                  >
-                    {rarity}
-                  </button>
-                ))}
-              </div>
+            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto scrollbar-none self-start sm:self-auto">
+              {['All', 'Genesis', 'Legendary', 'Epic', 'Rare'].map(rarity => (
+                <button
+                  key={rarity}
+                  type="button"
+                  onClick={() => setFilterRarity(rarity)}
+                  className={`text-xs px-3 py-1.5 rounded-lg font-semibold transition-colors whitespace-nowrap min-h-[36px] ${
+                    filterRarity === rarity 
+                      ? 'bg-white text-slate-900 shadow-xs' 
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  {rarity}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Grid of NFT Avatars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredAvatars.map((nft) => {
-              const isEquipped = selectedNft.id === nft.id;
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {filteredAvatars.map((persona) => {
+              const isEquipped = selectedPersona.id === persona.id;
 
               return (
                 <div 
-                  key={nft.id}
-                  className={`bg-white rounded-2xl border overflow-hidden transition-all duration-300 flex flex-col justify-between group ${
+                  key={persona.id}
+                  className={`bg-white rounded-2xl border overflow-hidden transition-colors flex flex-col justify-between ${
                     isEquipped 
-                      ? 'ring-2 ring-emerald-500 border-emerald-500 shadow-lg' 
-                      : 'border-slate-200 hover:border-sky-400 hover:shadow-md'
+                      ? 'ring-2 ring-emerald-500 border-emerald-500' 
+                      : 'border-slate-200 hover:border-slate-300'
                   }`}
                 >
                   <div className="relative aspect-square overflow-hidden bg-slate-900">
-                    <img 
-                      src={nft.imageUrl} 
-                      alt={nft.name} 
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    <SafeImage 
+                      src={persona.imageUrl} 
+                      alt={persona.name}
+                      fallbackText={persona.name}
+                      className="h-full w-full object-cover"
                     />
-                    
-                    {/* Rarity & Token ID Badges */}
-                    <div className="absolute top-2 left-2 flex flex-col gap-1">
-                      <span className={`text-[10px] font-black px-2 py-0.5 rounded-full border backdrop-blur-md shadow-md uppercase ${getRarityBadgeColor(nft.rarity)}`}>
-                        {nft.rarity}
-                      </span>
+                    <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/85 to-transparent pointer-events-none" />
+                    <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white font-medium">
+                      <span>{persona.rarity}</span>
+                      <span className="font-mono text-slate-300 tabular-nums">{persona.mintNumber}</span>
                     </div>
-
-                    <div className="absolute top-2 right-2 bg-slate-900/80 backdrop-blur text-white text-[10px] font-mono px-2 py-0.5 rounded border border-white/20">
-                      {nft.mintNumber}
-                    </div>
-
-                    {isEquipped && (
-                      <div className="absolute inset-0 bg-emerald-950/20 backdrop-blur-[1px] flex items-center justify-center pointer-events-none">
-                        <span className="bg-emerald-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg flex items-center gap-1">
-                          <CheckCircle size={14} /> Currently Equipped
-                        </span>
-                      </div>
-                    )}
                   </div>
 
                   <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <div className="text-[11px] font-bold text-sky-600 uppercase tracking-wider mb-1">
-                        {nft.trade}
-                      </div>
-                      <h4 className="font-bold text-slate-900 text-base leading-tight mb-2">
-                        {nft.name}
-                      </h4>
+                      <p className="text-xs font-medium text-sky-700 mb-1">{persona.trade}</p>
+                      <h3 className="font-bold text-slate-900 text-base leading-snug mb-2">
+                        {persona.name}
+                      </h3>
                       <p className="text-xs text-slate-600 line-clamp-3 mb-3 leading-relaxed">
-                        {nft.lore}
+                        {persona.lore}
                       </p>
-
-                      {/* Perk Badges */}
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {nft.perks.map((perk, i) => (
-                          <span key={i} className="text-[10px] bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md font-medium">
-                            ✦ {perk}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="text-[11px] text-slate-500 mb-4">
+                        {persona.perks.join(' · ')}
+                      </p>
                     </div>
 
-                    <button
+                    <Button
                       type="button"
-                      onClick={() => handleEquipAvatar(nft)}
+                      size="sm"
+                      variant={isEquipped ? 'outline' : 'primary'}
+                      onClick={() => handleEquipAvatar(persona)}
                       disabled={isEquipped || isEquipping}
-                      className={`w-full py-2.5 px-4 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 transition-all shadow-sm ${
-                        isEquipped 
-                          ? 'bg-emerald-100 text-emerald-800 cursor-default' 
-                          : 'bg-slate-900 hover:bg-sky-700 text-white'
-                      }`}
+                      className="w-full"
                     >
-                      {isEquipped ? (
-                        <>
-                          <CheckCircle size={14} /> Active Avatar
-                        </>
-                      ) : (
-                        <>
-                          <Sparkles size={14} /> Equip This Avatar
-                        </>
-                      )}
-                    </button>
+                      {isEquipped ? 'Equipped' : 'Equip Persona'}
+                    </Button>
                   </div>
                 </div>
               );
@@ -626,88 +550,92 @@ export const UserProfileView: React.FC<UserProfileViewProps> = ({
 
       {/* TAB 3: PROFILE SETTINGS */}
       {activeTab === 'settings' && (
-        <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 max-w-2xl">
+        <div className="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 max-w-2xl">
           <div className="mb-6">
-            <h3 className="text-lg font-bold text-slate-900">Guild Profile & Trade Details</h3>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Keep your contact and workshop details accurate so apprentices and clients can reach you.
+            <h2 className="text-lg font-bold text-slate-900">Trade Profile &amp; Workshop Details</h2>
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Keep your workshop name, location, and rates up to date so clients and apprentices can reach you easily.
             </p>
           </div>
 
-          <form onSubmit={handleSaveProfile} className="space-y-5">
+          <form onSubmit={handleSaveProfile} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+              <label htmlFor="prof-name" className="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
               <input 
+                id="prof-name"
                 type="text" 
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+                className="w-full min-h-[44px] px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Business / Workshop Name</label>
+                <label htmlFor="prof-biz" className="block text-xs font-semibold text-slate-700 mb-1.5">Workshop or Business Name</label>
                 <input 
+                  id="prof-biz"
                   type="text" 
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  placeholder="e.g. Ade Couture & Cyber Weaves"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+                  placeholder="e.g. Ade Couture Studio"
+                  className="w-full min-h-[44px] px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">Market Location</label>
+                <label htmlFor="prof-loc" className="block text-xs font-semibold text-slate-700 mb-1.5">City or Market Location</label>
                 <input 
+                  id="prof-loc"
                   type="text" 
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Balogun Market, Lagos"
-                  className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+                  className="w-full min-h-[44px] px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="prof-skills" className="block text-xs font-semibold text-slate-700 mb-1.5">Trade Skills (comma-separated)</label>
+                <input 
+                  id="prof-skills"
+                  type="text" 
+                  value={skills}
+                  onChange={(e) => setSkills(e.target.value)}
+                  placeholder="Tailoring, Embroidery, Pattern Making"
+                  className="w-full min-h-[44px] px-3.5 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+                />
+              </div>
+              <div>
+                <label htmlFor="prof-rate" className="block text-xs font-semibold text-slate-700 mb-1.5">Consultation Rate (NGN / hr)</label>
+                <input 
+                  id="prof-rate"
+                  type="number" 
+                  value={hourlyRate}
+                  onChange={(e) => setHourlyRate(Number(e.target.value))}
+                  className="w-full min-h-[44px] px-3.5 py-2 border border-slate-300 rounded-xl text-sm font-mono tabular-nums focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Trade Skills (comma-separated)</label>
-              <input 
-                type="text" 
-                value={skills}
-                onChange={(e) => setSkills(e.target.value)}
-                placeholder="e.g. Tailoring, Embroidery, Solar Inverters"
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Standard Hourly / Consultation Rate (NGN)</label>
-              <input 
-                type="number" 
-                value={hourlyRate}
-                onChange={(e) => setHourlyRate(Number(e.target.value))}
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Trade Bio & Master Apprenticeship Heritage</label>
+              <label htmlFor="prof-bio" className="block text-xs font-semibold text-slate-700 mb-1.5">Workshop Bio &amp; Experience</label>
               <textarea 
+                id="prof-bio"
                 rows={4}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                placeholder="Describe your craft, years of experience, and your mission..."
-                className="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
-              ></textarea>
+                placeholder="Share your years in the craft, specialties, and training approach..."
+                className="w-full p-3.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none"
+              />
             </div>
 
             <div className="pt-2">
-              <button
-                type="submit"
-                className="w-full sm:w-auto px-6 py-2.5 bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold rounded-xl flex items-center justify-center gap-2 shadow-sm transition-all"
-              >
-                <Save size={16} /> Save Profile Changes
-              </button>
+              <Button type="submit" icon={<Save size={16} />} className="w-full sm:w-auto">
+                Save Profile Changes
+              </Button>
             </div>
           </form>
         </div>

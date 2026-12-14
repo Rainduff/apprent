@@ -5,6 +5,33 @@ export enum UserRole {
   ADMIN = 'ADMIN'
 }
 
+export type OgaVerificationStatus = 'draft_access' | 'pending_payout_review' | 'verified';
+
+export interface OgaProfile {
+  userId: string;
+  teachingExperience: string;
+  primaryTrade: string;
+  workshopFormat: 'physical' | 'virtual' | 'hybrid';
+  hasExistingApprentices: string;
+  businessName: string;
+  location: string;
+  bio: string;
+  skills: string[];
+  onboardingStep: 1 | 2;
+  verificationStatus: OgaVerificationStatus;
+  payoutEnabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface OgaPayoutDetails {
+  userId: string;
+  payoutBankName: string;
+  payoutAccountNumber: string;
+  taxOrNinId: string;
+  updatedAt: string;
+}
+
 export interface NftAvatar {
   id: string;
   name: string;
@@ -35,7 +62,11 @@ export interface User {
   id: string;
   name: string;
   email: string;
+  /** Active workspace mode: APPRENTICE, OGA, or ADMIN */
   role: UserRole;
+  /** Granted RBAC roles for unified single-login access */
+  roles?: UserRole[];
+  isOgaMaster?: boolean;
   balance: number; // NGN
   avatar?: string;
   verified: boolean;
@@ -202,4 +233,66 @@ export interface Property {
   agentId: string;
   agentName: string;
   status: 'available' | 'sold' | 'leased';
+}
+
+// --- Virtual Classroom Interfaces ---
+
+export type VirtualClassStatus = 'live' | 'upcoming' | 'recorded';
+
+export interface VirtualClassSession {
+  id: string;
+  title: string;
+  trade: string;
+  category: 'Live Masterclass' | 'Practical Demonstration' | 'Workshop Lab' | 'Milestone Assessment';
+  masterId: string;
+  masterName: string;
+  masterRole: string;
+  masterAvatar: string;
+  scheduledTime: string;
+  durationMinutes: number;
+  status: VirtualClassStatus;
+  attendeesCount: number;
+  maxCapacity: number;
+  description: string;
+  coverImage: string;
+  tradeTopic: string;
+  keySkills: string[];
+  streamQuality?: 'HD 1080p' | 'Data-Saver (2G/3G)' | 'Audio & Schematic Only';
+  whiteboardNotes?: string;
+  recordingUrl?: string;
+}
+
+export interface ClassHandRaise {
+  id: string;
+  sessionId: string;
+  apprenticeId: string;
+  apprenticeName: string;
+  apprenticeAvatar?: string;
+  reason: string;
+  timestamp: string;
+  status: 'waiting' | 'called' | 'resolved';
+}
+
+export interface ClassChatMessage {
+  id: string;
+  sessionId: string;
+  senderId: string;
+  senderName: string;
+  senderRole: UserRole;
+  senderAvatar?: string;
+  message: string;
+  timestamp: string;
+  isQna?: boolean;
+}
+
+export interface PracticalMilestoneCheckoff {
+  id: string;
+  sessionId: string;
+  apprenticeId: string;
+  apprenticeName: string;
+  trade: string;
+  milestoneTitle: string;
+  passed: boolean;
+  ogaFeedback: string;
+  verifiedAt: string;
 }

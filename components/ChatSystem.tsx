@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChatMessage, User } from '../types';
-import { Button } from './Button';
-import { Send, User as UserIcon } from 'lucide-react';
+import { Send, MessageSquare } from 'lucide-react';
 
 interface ChatSystemProps {
   enrollmentId: string;
@@ -29,11 +28,11 @@ export const ChatSystem: React.FC<ChatSystemProps> = ({
 
   useEffect(() => {
     scrollToBottom();
-  }, [filteredMessages]);
+  }, [filteredMessages.length]);
 
   const handleSend = () => {
     if (newMessage.trim()) {
-      onSendMessage(newMessage);
+      onSendMessage(newMessage.trim());
       setNewMessage('');
     }
   };
@@ -46,40 +45,44 @@ export const ChatSystem: React.FC<ChatSystemProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-[500px] bg-white rounded-lg shadow-sm border border-gray-200">
-      <div className="px-4 py-3 bg-sky-50 border-b border-sky-100 flex items-center justify-between">
-        <div>
-          <h3 className="text-sm font-bold text-gray-800">Conversation</h3>
-          <p className="text-xs text-gray-500">with {recipientName}</p>
+    <div className="flex flex-col h-[440px] sm:h-[500px] bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-sm font-bold text-slate-900 truncate">Apprenticeship Conversation</h3>
+          <p className="text-xs text-slate-500 truncate">Direct thread with {recipientName}</p>
         </div>
-        <div className="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full flex items-center">
-          <span className="w-2 h-2 bg-green-500 rounded-full mr-1 animate-pulse"></span>
-          Online
-        </div>
+        <span className="text-xs font-medium text-emerald-700 whitespace-nowrap shrink-0">
+          Active thread
+        </span>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
+      <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50/40">
         {filteredMessages.length === 0 ? (
-          <div className="text-center text-gray-400 mt-10 text-sm">
-            <p>No messages yet.</p>
-            <p>Start the conversation about your apprenticeship.</p>
+          <div className="h-full flex flex-col items-center justify-center text-center px-4">
+            <div className="h-10 w-10 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+              <MessageSquare size={20} />
+            </div>
+            <p className="text-sm font-semibold text-slate-700">No messages yet</p>
+            <p className="text-xs text-slate-500 mt-1 max-w-xs">
+              Ask about tools, workshop hours, or feedback on your latest milestone submission.
+            </p>
           </div>
         ) : (
           filteredMessages.map((msg) => {
             const isMe = msg.senderId === currentUser.id;
             return (
               <div key={msg.id} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
-                <div className={`flex flex-col max-w-[80%] ${isMe ? 'items-end' : 'items-start'}`}>
-                   <div className={`px-4 py-2 rounded-lg text-sm shadow-sm ${
-                     isMe 
-                       ? 'bg-sky-600 text-white rounded-br-none' 
-                       : 'bg-white border border-gray-200 text-gray-800 rounded-bl-none'
-                   }`}>
-                     {msg.text}
-                   </div>
-                   <span className="text-[10px] text-gray-400 mt-1">
-                     {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                   </span>
+                <div className={`flex flex-col max-w-[85%] sm:max-w-[75%] ${isMe ? 'items-end' : 'items-start'}`}>
+                  <div className={`px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed ${
+                    isMe 
+                      ? 'bg-sky-600 text-white rounded-br-xs' 
+                      : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs'
+                  }`}>
+                    {msg.text}
+                  </div>
+                  <span className="text-[11px] text-slate-400 mt-1 font-mono tabular-nums">
+                    {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                  </span>
                 </div>
               </div>
             );
@@ -88,20 +91,22 @@ export const ChatSystem: React.FC<ChatSystemProps> = ({
         <div ref={messagesEndRef} />
       </div>
 
-      <div className="p-3 bg-white border-t border-gray-200">
-        <div className="flex items-center space-x-2">
+      <div className="p-3 bg-white border-t border-slate-200">
+        <div className="flex items-center gap-2">
           <input
             type="text"
-            className="flex-1 border border-gray-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-transparent"
-            placeholder="Type your message..."
+            className="flex-1 min-h-[44px] border border-slate-300 rounded-xl px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+            placeholder="Write a message to your workshop partner..."
             value={newMessage}
             onChange={(e) => setNewMessage(e.target.value)}
             onKeyDown={handleKeyPress}
           />
           <button 
+            type="button"
             onClick={handleSend}
             disabled={!newMessage.trim()}
-            className="p-2 bg-sky-600 text-white rounded-full hover:bg-sky-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            aria-label="Send message"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center bg-sky-600 text-white rounded-xl hover:bg-sky-700 disabled:opacity-40 disabled:cursor-not-allowed transition-colors shrink-0"
           >
             <Send size={18} />
           </button>

@@ -31,11 +31,50 @@ service cloud.firestore {
       allow read: if true;
     }
 
-    // --- Users Collection ---
+    // --- Users Collection (Unified Login & RBAC) ---
     match /users/{userId} {
       allow read: if true;
-      allow create, update: if isValidId(userId);
+      allow create, update: if (isOwner(userId) || isAdmin()) && isValidId(userId)
+        && (!('roles' in request.resource.data) || !('ADMIN' in request.resource.data.roles) || isAdmin())
+        && (!('role' in request.resource.data) || request.resource.data.role != 'ADMIN' || isAdmin());
       allow delete: if isAdmin();
+    }
+
+    function isValidOgaProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'teachingExperience', 'primaryTrade', 'workshopFormat', 'businessName', 'onboardingStep', 'verificationStatus', 'payoutEnabled'])
+        && data.userId == userId
+        && data.teachingExperience is string && data.teachingExperience.size() > 0 && data.teachingExperience.size() <= 200
+        && data.primaryTrade is string && data.primaryTrade.size() > 0 && data.primaryTrade.size() <= 120
+        && data.workshopFormat in ['physical', 'virtual', 'hybrid']
+        && data.businessName is string && data.businessName.size() > 0 && data.businessName.size() <= 150
+        && data.onboardingStep in [1, 2]
+        && data.verificationStatus in ['draft_access', 'pending_payout_review', 'verified']
+        && data.payoutEnabled is bool;
+    }
+
+    function isValidOgaPayout(data, userId) {
+      return data.keys().hasAll(['userId', 'payoutBankName', 'payoutAccountNumber', 'taxOrNinId', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'payoutBankName', 'payoutAccountNumber', 'taxOrNinId', 'updatedAt'])
+        && data.userId == userId
+        && data.payoutBankName is string && data.payoutBankName.size() > 0 && data.payoutBankName.size() <= 120
+        && data.payoutAccountNumber is string && data.payoutAccountNumber.size() >= 10 && data.payoutAccountNumber.size() <= 20
+        && data.taxOrNinId is string && data.taxOrNinId.size() >= 4 && data.taxOrNinId.size() <= 60
+        && data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    // --- Linked 1-to-1 Oga Master Profiles ---
+    match /oga_profiles/{userId} {
+      allow get: if isValidId(userId);
+      allow list: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow create, update: if isOwner(userId) && isValidId(userId) && isValidOgaProfile(request.resource.data, userId);
+      allow delete: if isAdmin();
+
+      // Strictly isolated banking & tax/NIN credentials
+      match /private/{docId} {
+        allow get: if (isOwner(userId) || isAdmin()) && isValidId(userId) && isValidId(docId);
+        allow create, update: if isOwner(userId) && isValidId(userId) && docId == 'payout' && isValidOgaPayout(request.resource.data, userId);
+        allow delete: if isAdmin();
+      }
     }
 
     // --- Courses Collection ---

@@ -13,7 +13,19 @@ import {
   increment 
 } from 'firebase/firestore';
 import { db, handleFirestoreError, OperationType } from './firebase';
-import { Course, Enrollment, ChatMessage, Transaction, User, UserRole, EnrollmentMilestone, TradeCertificate, SettlementPackage } from '../types';
+import {
+  Course,
+  Enrollment,
+  ChatMessage,
+  Transaction,
+  User,
+  UserRole,
+  OgaProfile,
+  OgaPayoutDetails,
+  EnrollmentMilestone,
+  TradeCertificate,
+  SettlementPackage
+} from '../types';
 
 // User Profile
 export async function fetchUserProfile(uid: string): Promise<User | null> {
@@ -44,6 +56,61 @@ export async function updateUserBalance(uid: string, newBalance: number): Promis
     await updateDoc(doc(db, 'users', uid), { balance: newBalance });
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, path);
+  }
+}
+
+// Linked 1-to-1 Oga Master Profile & Private Payout Details
+export async function fetchOgaProfile(uid: string): Promise<OgaProfile | null> {
+  const path = `oga_profiles/${uid}`;
+  try {
+    const docSnap = await getDoc(doc(db, 'oga_profiles', uid));
+    if (docSnap.exists()) {
+      return docSnap.data() as OgaProfile;
+    }
+    return null;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path);
+  }
+}
+
+export async function saveOgaProfile(profile: OgaProfile): Promise<void> {
+  const path = `oga_profiles/${profile.userId}`;
+  try {
+    await setDoc(doc(db, 'oga_profiles', profile.userId), profile, { merge: true });
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+export async function fetchOgaPayoutDetails(uid: string): Promise<OgaPayoutDetails | null> {
+  const path = `oga_profiles/${uid}/private/payout`;
+  try {
+    const docSnap = await getDoc(doc(db, 'oga_profiles', uid, 'private', 'payout'));
+    if (docSnap.exists()) {
+      return docSnap.data() as OgaPayoutDetails;
+    }
+    return null;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path);
+  }
+}
+
+export async function saveOgaPayoutDetails(details: OgaPayoutDetails): Promise<void> {
+  const privatePath = `oga_profiles/${details.userId}/private/payout`;
+  try {
+    await setDoc(doc(db, 'oga_profiles', details.userId, 'private', 'payout'), details, { merge: true });
+    await setDoc(
+      doc(db, 'oga_profiles', details.userId),
+      {
+        onboardingStep: 2,
+        verificationStatus: 'verified',
+        payoutEnabled: true,
+        updatedAt: details.updatedAt
+      },
+      { merge: true }
+    );
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, privatePath);
   }
 }
 

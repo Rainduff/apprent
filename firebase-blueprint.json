@@ -8,7 +8,9 @@
         "id": { "type": "string", "description": "Unique user ID matching auth UID" },
         "name": { "type": "string", "description": "Full name", "maxLength": 100 },
         "email": { "type": "string", "description": "User email address", "maxLength": 150 },
-        "role": { "type": "string", "enum": ["OGA", "APPRENTICE", "ADMIN"], "description": "Role in the system" },
+        "role": { "type": "string", "enum": ["OGA", "APPRENTICE", "ADMIN"], "description": "Active workspace mode in the system" },
+        "roles": { "type": "array", "description": "Granted RBAC roles array allowing single-login multi-role access" },
+        "isOgaMaster": { "type": "boolean", "description": "Whether user has completed Oga onboarding" },
         "balance": { "type": "number", "description": "AquaFlow wallet balance in NGN" },
         "verified": { "type": "boolean", "description": "Whether user is verified" },
         "businessName": { "type": "string", "description": "Business or trade enterprise name", "maxLength": 150 },
@@ -20,6 +22,41 @@
         "avatar": { "type": "string", "description": "Avatar URL", "maxLength": 500 }
       },
       "required": ["id", "name", "email", "role", "balance", "verified"]
+    },
+    "OgaProfile": {
+      "title": "OgaProfile",
+      "description": "1-to-1 linked Master Craftsman workshop profile created via progressive onboarding",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Linked User UID" },
+        "teachingExperience": { "type": "string", "description": "Prior mentoring experience", "maxLength": 200 },
+        "primaryTrade": { "type": "string", "description": "Primary trade or guild discipline", "maxLength": 120 },
+        "workshopFormat": { "type": "string", "enum": ["physical", "virtual", "hybrid"], "description": "Preferred workshop delivery mode" },
+        "hasExistingApprentices": { "type": "string", "description": "Apprentice readiness response", "maxLength": 150 },
+        "businessName": { "type": "string", "description": "Workshop or studio name", "maxLength": 150 },
+        "location": { "type": "string", "description": "City or market hub", "maxLength": 150 },
+        "bio": { "type": "string", "description": "Instructor bio", "maxLength": 600 },
+        "skills": { "type": "array", "description": "Taught trade skills" },
+        "onboardingStep": { "type": "number", "description": "Progressive onboarding step (1 or 2)" },
+        "verificationStatus": { "type": "string", "enum": ["draft_access", "pending_payout_review", "verified"], "description": "Master verification stage" },
+        "payoutEnabled": { "type": "boolean", "description": "Whether bank payout details have been configured" },
+        "createdAt": { "type": "string", "description": "ISO creation timestamp" },
+        "updatedAt": { "type": "string", "description": "ISO last update timestamp" }
+      },
+      "required": ["userId", "teachingExperience", "primaryTrade", "workshopFormat", "businessName", "onboardingStep", "verificationStatus", "payoutEnabled"]
+    },
+    "OgaPayoutDetails": {
+      "title": "OgaPayoutDetails",
+      "description": "Private banking and tax/NIN credentials isolated from public Oga profiles",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Linked User UID" },
+        "payoutBankName": { "type": "string", "description": "Settlement commercial bank name", "maxLength": 120 },
+        "payoutAccountNumber": { "type": "string", "description": "10-digit NUBAN account number", "maxLength": 20 },
+        "taxOrNinId": { "type": "string", "description": "TIN, CAC, or NIN reference", "maxLength": 60 },
+        "updatedAt": { "type": "string", "description": "ISO last update timestamp" }
+      },
+      "required": ["userId", "payoutBankName", "payoutAccountNumber", "taxOrNinId", "updatedAt"]
     },
     "Course": {
       "title": "Course",
@@ -117,7 +154,15 @@
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/User" },
-      "description": "User profiles containing wallet balance and trade credentials"
+      "description": "Unified user identity records with default APPRENTICE role and RBAC role flags"
+    },
+    "/oga_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/OgaProfile" },
+      "description": "Linked 1-to-1 Master Craftsman studio profile created during progressive onboarding"
+    },
+    "/oga_profiles/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/OgaPayoutDetails" },
+      "description": "Private banking and tax/NIN details strictly isolated to the Oga owner and Admins"
     },
     "/courses/{courseId}": {
       "schema": { "$ref": "#/entities/Course" },
